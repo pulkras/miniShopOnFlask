@@ -1,0 +1,81 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Добавление товара — MiniShop{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h2 class="mb-4">Добавление товара</h2>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Название товара</label>
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            required
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Описание</label>
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                        ></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Цена (₽)</label>
+                        <input
+                            type="number"
+                            name="price"
+                            class="form-control"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Количество</label>
+                        <input
+                            type="number"
+                            name="quantity"
+                            class="form-control"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            Добавить товар
+                        </button>
+
+                        <a href="{{ url_for('index') }}"
+                           class="btn btn-outline-secondary">
+                            Отмена
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+```
